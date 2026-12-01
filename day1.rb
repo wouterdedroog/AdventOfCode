@@ -1,6 +1,9 @@
 lines = File.open('inputs/day1.txt').readlines
 
-first, second = lines.map { |line| line.split('   ').map(&:to_i) }.transpose.map(&:sort)
+numbers = lines.filter { |l| !l.chomp.empty? }.map { |l| l.to_i }
 
-puts "part 1: #{first.map.with_index { |first_min, i| (second[i] - first_min).abs }.sum}"
-puts "part 2: #{first.map { |x| x * second.count(x) }.sum}"
+tallied_numbers = numbers.tally.sort_by { |_,v| v }.map { |k,_| k }
+
+puts "part 1 #{tallied_numbers.reverse.first(3).inject(:*)}"
+puts "part 2 #{tallied_numbers.first(3).inject(:*)}"
+
