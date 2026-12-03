@@ -26,5 +26,5 @@ end
 
 puts "pt1: #{calc_distance(program)}"
 
-pt2_sorted_program = program.chars.sort_by { |a| $pattern.index(a) }.reverse.join('')
+pt2_sorted_program = program.chars.sort_by { |a| -$pattern.index(a) }.join
 puts "pt2: #{calc_distance(pt2_sorted_program)}"
