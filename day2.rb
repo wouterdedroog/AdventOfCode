@@ -16,16 +16,15 @@ def distance_between(current_position, instruction)
   distance
 end
 
-puts "pt1: #{program.chars
+def calc_distance(program)
+  program.chars
          .first(program.length - 1)
          .map
          .with_index { |cur_pos, i|  distance_between(cur_pos, program[i+1]) }
-         .sum}"
+         .sum
+end
 
-pt2_sorted_program = program.chars.sort_by { |a| distance_between('r', a) }.reverse.join('')
+puts "pt1: #{calc_distance(program)}"
 
-puts "pt2: #{pt2_sorted_program.chars
-         .first(pt2_sorted_program.length - 1)
-         .map
-         .with_index { |cur_pos, i|  distance_between(cur_pos, pt2_sorted_program[i+1]) }
-         .sum}"
+pt2_sorted_program = program.chars.sort_by { |a| $pattern.index(a) }.reverse.join('')
+puts "pt2: #{calc_distance(pt2_sorted_program)}"
